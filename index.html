@@ -36,20 +36,37 @@ button{background:var(--ac);color:#fff;border:0;cursor:pointer;width:auto;paddin
 .mh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.mh h3{margin:0;flex:1 1 auto;font-size:17px}.pill{background:#2f6f5e1a;color:var(--ac);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
 .mx{overflow-x:auto}.mt th,.mt td{text-align:center;padding:9px 12px;font-size:15px}.mt th:first-child,.mt td:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600}
 .mt td.z{color:var(--mu);opacity:.45}.mt td.n{color:var(--rd);font-weight:700}.mt td[onclick]{cursor:pointer}.mt td[onclick]:hover{background:#2f6f5e22}.mt td.t,.mt th:last-child{font-weight:700;border-left:1px solid var(--bd)}.mt tfoot td{font-weight:700;border-top:2px solid var(--bd);border-bottom:0}
-@media print{.np{display:none!important}.mt td:first-child{position:static}#top,nav,#ov,form,button{display:none!important}body{display:block;background:#fff}}
+#inv{display:none;position:fixed;inset:0;z-index:100;background:#e9e7e1;overflow:auto;padding:12px}body.io #inv{display:block}
+.ibar{display:flex;gap:8px;flex-wrap:wrap;max-width:800px;margin:0 auto 10px;align-items:end}.ibar label{color:#333;font-size:12px}
+.sheet{background:#fff;color:#2b2b2b;max-width:780px;margin:auto;padding:0 40px 30px;border-radius:4px;font-size:14px;line-height:1.5;box-shadow:0 2px 14px #0002;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .gl{height:6px;background:linear-gradient(90deg,#b08d57,#d8c08f,#b08d57);margin:0 -40px 30px}
+.ihd{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid #e6dfd0}
+.brand{font:600 28px Georgia,'Times New Roman',serif;letter-spacing:.5px}.isub{color:#777;margin-top:2px}
+.imeta{text-align:right;color:#555}.ititle{font-size:13px;font-weight:600;letter-spacing:5px;color:#b08d57;margin-bottom:6px}
+.irow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 0}.il{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b08d57;margin-bottom:4px}.cn{font:600 17px Georgia,serif}
+.stamp{border:2px solid;border-radius:4px;padding:4px 14px;font-weight:700;letter-spacing:3px;font-size:13px;transform:rotate(-4deg);white-space:nowrap}.stamp.ok{color:#2f7d5b}.stamp.wr{color:#b08d57}.stamp.bd{color:#b23a3a}
+.sheet .itab{width:100%;border-collapse:collapse}.sheet .itab th{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#777;font-weight:600;text-align:left;padding:8px 0;border-bottom:1.5px solid #2b2b2b;background:none}
+.sheet .itab td{padding:11px 0;border-bottom:1px solid #eee;vertical-align:top;white-space:normal}.sheet .r{text-align:right!important;white-space:nowrap!important}.iname{font-weight:600}.idt{color:#777;font-size:12.5px}
+.tot{max-width:320px;margin:18px 0 0 auto}.trw{display:flex;justify-content:space-between;gap:12px;padding:4px 0;color:#555}.trw small{color:#999;margin-left:6px}
+.trw.gt{font:600 17px Georgia,serif;color:#2b2b2b;border-top:1px solid #2b2b2b;margin-top:6px;padding-top:8px}.trw.due{background:#f7f1e3;color:#2b2b2b;font-weight:700;padding:9px 12px;margin:8px -12px 0;border-radius:3px}
+.ifoot{margin-top:34px;padding-top:14px;border-top:1px solid #e6dfd0;text-align:center;color:#999;font:italic 13px Georgia,serif}
+@media(max-width:699px){.sheet .itab th.r,.sheet .itab td.r{padding-left:12px}.sheet .itab td{font-size:13px}.sheet{padding:0 18px 22px}.sheet .gl{margin:0 -18px 22px}.brand{font-size:23px}.imeta{text-align:left}}
+@media print{body.io main,body.io nav,body.io #top,body.io #ov{display:none!important}#inv{position:static;background:#fff;padding:0;overflow:visible}.sheet{max-width:none;padding:0;box-shadow:none}.sheet .gl{margin:0 0 24px}.ibar{display:none!important}body{background:#fff}
+.np{display:none!important}.mt td:first-child{position:static}#top,nav,#ov,form,button{display:none!important}body{display:block;background:#fff}}
 </style></head><body>
 <header id="top"><button id="mb" aria-label="Menu">☰</button><span>📒 The Dress Den</span></header>
-<div id="ov"></div><nav id="nav"></nav><main id="m"></main>
+<div id="ov"></div><nav id="nav"></nav><main id="m"></main><div id="inv"></div>
 <script>
 // ===== SETTINGS =====
 const BIZ='The Dress Den',SB_URL='https://qiskauymkcflvayjippc.supabase.co',SB_KEY='sb_publishable_hbtF63xmCSkxRiZOobFglg_8DMNbGTN';   // paste Supabase URL + anon key here
+const BIZ_PHONE='0725486454',BIZ_ADDR='';   // shown on invoices (leave address empty to hide it)
 const P=['Namal','Lahiru'];let SPLIT={Namal:50,Lahiru:50};   // profit share % is edited on the Equity page
 const PAY=['Business cash','Business bank',...P],ACC=['Cash in hand','Bank'],SIZES=['XS','S','M','L','XL','XXL','XXXL','Free size'];
 const F=(k,t,l,o,x)=>({k,t,l:l||k[0].toUpperCase()+k.slice(1).replace(/_/g,' '),o,x:x||{}});
 const D=F('date','date'),AM=F('amount','number'),PB=F('paid_by','select','Paid by',PAY),ON=F('order_no','text','Order no.');
 const IT=r=>F('item','text','Item',0,{req:r}),CO=F('color','text','Color'),SZ=F('size','text','Size'),Q=(l,x)=>F('qty','number',l,0,{st:1,...x}),UP=F('unit_price','number','Unit price');
 const K={
-sale:{n:'Sales & Orders',f:[D,ON,F('customer','text','Customer',0,{req:1}),IT(1),CO,SZ,Q('Qty',{}),UP,F('status','select','Payment',['Paid','Credit']),F('account','select','Money received in (if paid)',ACC)]},
+sale:{n:'Sales & Orders',f:[D,ON,F('customer','text','Customer',0,{req:1}),F('customer_mobile','text','Customer mobile no.'),F('address','text','Customer address'),IT(1),CO,SZ,Q('Qty',{}),UP,F('discount','number','Discount (Rs)',0,{opt:1}),F('status','select','Payment',['Paid','Credit']),F('advance','number','Advance received now (Rs, credit orders)',0,{opt:1}),F('account','select','Money received in (paid / advance)',ACC)]},
 stockin:{n:'Stock Purchases',f:[D,F('order_no','text','Supplier / invoice ref'),IT(1),CO,SZ,Q('Qty bought',{}),UP,PB]},
 stockadj:{n:'Stock Adjustments',f:[D,IT(1),CO,SZ,Q('Change (+ add / − remove)',{neg:1}),F('reason','select','Reason',['Count correction','Damaged','Lost / stolen','Gift / sample','Other']),F('note','text','Note')]},
 expense:{n:'Expenses',f:[D,F('category','select','Category',['Packaging','Delivery','Rent','Salary','Utilities','Subscription','Other']),F('description','text'),AM,PB]},
@@ -61,8 +78,8 @@ liab:{n:'Liabilities',f:[D,F('name','text','Liability / lender',0,{req:1}),AM,F(
 equity:{n:'Equity',f:[D,F('partner','select','Partner',P),F('type','select','Type',['Invest','Withdraw']),AM,F('account','select','Account',ACC)]},
 transfer:{n:'Cash ⇄ Bank',f:[D,F('dir','select','Direction',['Cash in hand → Bank','Bank → Cash in hand']),AM,F('note','text')]},
 liabpay:{n:'Liability payments',f:[]},salepay:{n:'Customer payments',f:[]},settings:{n:'Settings',f:[]}};
-const BH={sale:['date','order_no','customer','status','account'],stockin:['date','order_no','paid_by']};
-const HINT={sale:'Add several items, colors and sizes in one order. Stock is reduced automatically. Different price for one size? Add the same color again with that price.',
+const BH={sale:['date','order_no','customer','customer_mobile','address','status','account','discount','advance'],stockin:['date','order_no','paid_by']};
+const HINT={sale:'Add several items, colors and sizes in one order. Stock is reduced automatically. Use the Invoice button on a saved order to print or save it as PDF. Different price for one size? Add the same color again with that price.',
 stockin:'Add several items, colors and sizes in one purchase. Stock goes up automatically. Opening stock? Record it here, paid by the partner who owns it.',
 stockadj:'Use + to add stock, − to remove (damage, loss, recount). Tip: the Stock page has a quick “Set count” button.'};
 const pages=[['dash','Dashboard'],['sale','Sales & Orders'],['stock','Stock'],['stockin','Stock Purchases'],['stockadj','Stock Adjustments'],['expense','Expenses'],['ad','Advertisements'],['ret','Returns'],['sub','Subscriptions'],['asset','Assets'],['liab','Liabilities'],['equity','Equity'],['transfer','Cash ⇄ Bank'],['rep','Reports']];
@@ -102,7 +119,7 @@ const a=v=>v==='Bank'?'bank':'cash';
 function fx(e){const d=e.data,m=num(d.amount),cost=COST[e.id]||0,r={cash:0,bank:0,eq:{Namal:0,Lahiru:0},sales:0,ret:0,exp:0,ad:0,asset:0,liab:0,recv:0,cogs:0,adj:0};
 const src=s=>{if(s==='Business cash')r.cash-=m;else if(s==='Business bank')r.bank-=m;else if(s in r.eq)r.eq[s]+=m};
 switch(e.kind){
-case'sale':r.sales=m;r.cogs=cost;if(d.status==='Credit')r.recv=m;else r[a(d.account)]+=m;break;
+case'sale':{const net=m-num(d.discount);r.sales=net;r.cogs=cost;if(d.status==='Credit')r.recv=net;else r[a(d.account)]+=net}break;
 case'ret':r.ret=m;if(d.restock==='Yes')r.cogs=-cost;if(d.account==='Reduce unpaid balance')r.recv=-m;else r[a(d.account)]-=m;break;
 case'stockin':src(d.paid_by);break;
 case'stockadj':r.adj=-cost;break;
@@ -149,11 +166,12 @@ let GL={};
 async function delIds(ids){ids=ids.map(String);if(sb){const{error}=await sb.from('entries').delete().in('id',ids);if(error)return alert(error.message)}else{E=E.filter(e=>!ids.includes(String(e.id)));save()}await load()}
 const groups=k=>{const mp=new Map();E.filter(e=>e.kind===k).forEach(e=>{const d=e.data,gk=d.gid||(d.order_no?[k,e.date,nk(d.order_no),nk(d.customer),nk(d.paid_by)].join('|'):'id'+e.id);let g=mp.get(gk);if(!g){g={gk,gid:d.gid||'',lines:[],h:d};mp.set(gk,g)}g.lines.push(e)});return[...mp.values()]};
 const payOf=g=>{const ids=new Set(g.lines.map(l=>String(l.id)));return E.filter(x=>x.kind==='salepay'&&((g.gid&&x.data.gid===g.gid)||ids.has(String(x.data.sale))))};
-const gTot=g=>({pcs:g.lines.reduce((s,l)=>s+num(l.data.qty),0),amt:g.lines.reduce((s,l)=>s+num(l.data.amount),0),items:new Set(g.lines.map(l=>nk(l.data.item))).size});
-const gDue=g=>{const cr=g.lines.filter(l=>l.data.status==='Credit').reduce((s,l)=>s+num(l.data.amount),0);if(!cr)return 0;const n=g.h.order_no;return cr-payOf(g).reduce((s,x)=>s+num(x.data.amount),0)-(n?E.filter(x=>x.kind==='ret'&&x.data.account==='Reduce unpaid balance'&&x.data.order_no===n).reduce((s,x)=>s+num(x.data.amount),0):0)};
+const gDisc=g=>g.lines.reduce((s,l)=>s+num(l.data.discount),0);
+const gTot=g=>({pcs:g.lines.reduce((s,l)=>s+num(l.data.qty),0),amt:g.lines.reduce((s,l)=>s+num(l.data.amount)-num(l.data.discount),0),items:new Set(g.lines.map(l=>nk(l.data.item))).size});
+const gDue=g=>{const cr=g.lines.filter(l=>l.data.status==='Credit').reduce((s,l)=>s+num(l.data.amount)-num(l.data.discount),0);if(!cr)return 0;const n=g.h.order_no;return cr-payOf(g).reduce((s,x)=>s+num(x.data.amount),0)-(n?E.filter(x=>x.kind==='ret'&&x.data.account==='Reduce unpaid balance'&&x.data.order_no===n).reduce((s,x)=>s+num(x.data.amount),0):0)};
 const lp=d=>num(d.unit_price??(num(d.qty)?d.amount/d.qty:d.amount));
 function byItem(lines){const by={};lines.forEach(l=>{const d=l.data,p=lp(d),ik=nk(d.item),it=by[ik]=by[ik]||{n:d.item,c:{}},ck=nk(d.color)+'|'+p,cc=it.c[ck]=it.c[ck]||{col:d.color||'',p,s:[]};cc.s.push([d.size||'',num(d.qty)])});return Object.values(by)}
-function detail(g,pays){return byItem(g.lines).map(it=>`<b>${esc(it.n)}</b>`+Object.values(it.c).map(c=>`<div class="ln">${esc(c.col||'-')} @ ${R(c.p)}: ${c.s.sort((a,b)=>si(a[0])-si(b[0])).map(([z,q])=>`${esc(z||'-')} × ${q}`).join(' · ')}</div>`).join('')).join('')+pays.map(p=>`<div class="ln">Received ${R(p.data.amount)} on ${p.date} (${esc(p.data.account)})</div>`).join('')}
+function detail(g,pays){return byItem(g.lines).map(it=>`<b>${esc(it.n)}</b>`+Object.values(it.c).map(c=>`<div class="ln">${esc(c.col||'-')} @ ${R(c.p)}: ${c.s.sort((a,b)=>si(a[0])-si(b[0])).map(([z,q])=>`${esc(z||'-')} × ${q}`).join(' · ')}</div>`).join('')).join('')+pays.map(p=>`<div class="ln">${p.data.adv?'Advance':'Received'} ${R(p.data.amount)} on ${p.date} (${esc(p.data.account)})</div>`).join('')}
 const tg=id=>{const e=document.getElementById(id);e.style.display=e.style.display==='none'?'':'none'};
 const editG=(k,i)=>{EDIT='g:'+GL[k][i].gk;route();scrollTo(0,0)};
 async function delG(k,i){const g=GL[k][i],ids=[...g.lines.map(l=>l.id),...(k==='sale'?payOf(g).map(x=>x.id):[])];if(!confirm(`Delete this ${k==='sale'?'order':'purchase'} (${g.lines.length} line${g.lines.length>1?'s':''})${k==='sale'&&payOf(g).length?' and its payments':''}?`))return;await delIds(ids);route()}
@@ -164,11 +182,11 @@ if(isSa){const t=tot(E);h+=`<div class="grid">${kc('Cash in hand',R(t.cash))}${k
 const head=isSa?['Date','Order no.','Customer','Items','Payment','Total','Balance due','']:['Date','Supplier / invoice ref','Items','Paid by','Total',''];
 let t=`<div class="card tw"><table class="rt"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`;
 G.forEach((g,i)=>{const s=gTot(g),d=g.h,due=isSa?gDue(g):0,pays=isSa?payOf(g):[],info=`${s.items} item${s.items>1?'s':''} · ${s.pcs} pcs`;
-const act=`<button class="s" onclick="tg('d${i}')">View</button>`+(due>0.01?`<button class="s" onclick="recvG(${i})">Receive</button>`:'')+`<button class="s" onclick="editG('${k}',${i})">Edit</button><button class="s d" onclick="delG('${k}',${i})">✕</button>`;
+const act=`<button class="s" onclick="tg('d${i}')">View</button>`+(isSa?`<button class="s" onclick="invoiceG(${i})">Invoice</button>`:'')+(due>0.01?`<button class="s" onclick="recvG(${i})">Receive</button>`:'')+`<button class="s" onclick="editG('${k}',${i})">Edit</button><button class="s d" onclick="delG('${k}',${i})">✕</button>`;
 const cells=isSa?[g.lines[0].date,esc(d.order_no),esc(d.customer),info,esc(d.status||'Paid'),R(s.amt),R(due),act]:[g.lines[0].date,esc(d.order_no),info,esc(d.paid_by),R(s.amt),act];
 t+=`<tr>${cells.map((x,j)=>`<td data-l="${esc(head[j])}">${x}</td>`).join('')}</tr><tr id="d${i}" style="display:none"><td class="dtc" colspan="${head.length}" data-l="">${detail(g,pays)}</td></tr>`});
 return h+t+(G.length?'':'<tr><td>No records yet</td></tr>')+'</tbody></table></div>'}
-const bld=(k,eg)=>`<form id="bf" class="card">${eg?`<b>Editing ${k==='sale'?'order':'purchase'} ${esc(eg.h.order_no||'')}</b>`:''}<div class="hg">${K[k].f.filter(f=>BH[k].includes(f.k)).map(f=>inp(f,eg?eg.h:undefined)).join('')}</div><div id="items"></div><div class="bar" style="margin:8px 0"><button type="button" class="s" data-a="ai">+ Add item</button></div><div id="tt" class="hint"></div><div class="bar"><button>${eg?'Save changes':(k==='sale'?'Save order':'Save purchase')}</button>${eg?'<button type="button" class="s d" onclick="EDIT=null;route()">Cancel</button>':''}</div></form>`;
+const bld=(k,eg)=>`<form id="bf" class="card">${eg?`<b>Editing ${k==='sale'?'order':'purchase'} ${esc(eg.h.order_no||'')}</b>`:''}<div class="hg">${K[k].f.filter(f=>BH[k].includes(f.k)).map(f=>inp(f,eg?{...eg.h,discount:gDisc(eg)||''}:undefined)).join('')}</div><div id="items"></div><div class="bar" style="margin:8px 0"><button type="button" class="s" data-a="ai">+ Add item</button></div><div id="tt" class="hint"></div><div class="bar"><button>${eg?'Save changes':(k==='sale'?'Save order':'Save purchase')}</button>${eg?'<button type="button" class="s d" onclick="EDIT=null;route()">Cancel</button>':''}</div></form>`;
 const itemHTML=()=>`<div class="ib"><div class="it"><input class="in" placeholder="Item name (e.g. Male T-shirt)" list="dl-item" autocomplete="off"><button type="button" class="s d" data-a="ri">Remove item</button></div><div class="cl"></div><button type="button" class="s" data-a="ac" style="margin-top:8px">+ Add color</button></div>`;
 const pairHTML=(n,q)=>`<div class="xp"><label>Other size<input class="os" placeholder="e.g. A4" value="${esc(n)}"></label><label>Qty<input class="oq" type="number" min="0" step="1" value="${esc(q)}"></label></div>`;
 const colorHTML=()=>`<div class="cr"><div class="ct"><input class="co" placeholder="Color" list="dl-color" autocomplete="off"><input class="pr" type="number" min="0" step="0.01" placeholder="Unit price"><button type="button" class="s d" data-a="rc">✕</button></div><div class="sg">${SIZES.slice(0,7).map(z=>`<label>${z}<input class="sq" data-s="${z}" type="number" min="0" step="1"></label>`).join('')}</div><button type="button" class="s" data-a="as" style="margin-top:6px">+ Add size</button></div>`;
@@ -189,14 +207,32 @@ if(a==='ai')addItem();else if(a==='ac')addColor(ib);else if(a==='as')addPair(e.t
 bf.oninput=sum;
 bf.onsubmit=async ev=>{ev.preventDefault();const L=collect();if(!L.length)return alert('Enter at least one quantity.');
 const nn=L.find(l=>!l.item);if(nn)return alert('Every item needs a name.');const np=L.find(l=>l.price===null);if(np)return alert(`Enter a unit price for ${np.item} ${np.color}`);
-const h=Object.fromEntries(new FormData(bf));
+const {discount,advance,...h}=Object.fromEntries(new FormData(bf)),sub=L.reduce((s,l)=>s+l.qty*l.price,0);
+if(num(discount)>sub)return alert('Discount is more than the order total.');if(num(advance)>sub-num(discount))return alert('Advance is more than the order total.');
 if(k==='sale'){const need={},old={};L.forEach(l=>need[vk(l)]=(need[vk(l)]||0)+l.qty);if(eg)eg.lines.forEach(l=>old[vk(l.data)]=(old[vk(l.data)]||0)+num(l.data.qty));
 const short=Object.entries(need).filter(([key,n])=>n>(V[key]?.q||0)+(old[key]||0)).map(([key,n])=>{const l=L.find(x=>vk(x)===key);return`${l.item} ${l.color} ${l.size}: need ${n}, have ${(V[key]?.q||0)+(old[key]||0)}`});
 if(short.length&&!confirm('Not enough stock:\n'+short.join('\n')+'\n\nRecord the sale anyway?'))return}
 const gid=eg?(eg.gid||uid()):uid();
 if(eg&&k==='sale'){const pays=payOf(eg);if(h.status!=='Credit'&&pays.length)return alert('This order already has customer payments. Keep it as Credit, or delete the order and re-add it.');if(!eg.gid)for(const p of pays)await upd(p.id,{gid})}
 const oldIds=eg?eg.lines.map(l=>l.id):[];
-if(await addMany(k,L.map(l=>({...h,gid,item:l.item,color:l.color,size:l.size,qty:l.qty,unit_price:l.price,amount:l.qty*l.price})))){if(oldIds.length)await delIds(oldIds);EDIT=null;route()}}}
+if(await addMany(k,L.map((l,i)=>({...h,gid,item:l.item,color:l.color,size:l.size,qty:l.qty,unit_price:l.price,amount:l.qty*l.price,...(k==='sale'?{discount:i?0:num(discount)}:{})})))){
+if(k==='sale'&&num(advance)>0&&h.status==='Credit'){const first=E.find(e=>e.data.gid===gid);await add('salepay',{date:h.date,sale:first?.id,gid,customer:h.customer,order_no:h.order_no,amount:num(advance),account:h.account,adv:1})}
+if(oldIds.length)await delIds(oldIds);EDIT=null;route()}}}
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+function closeInv(){document.body.classList.remove('io');document.getElementById('inv').innerHTML=''}
+function invoiceG(i){const g=GL.sale[i],d=g.h,sub=g.lines.reduce((s,l)=>s+num(l.data.amount),0),disc=gDisc(g),total=sub-disc,credit=g.lines.some(l=>l.data.status==='Credit'),
+pays=payOf(g).sort((x,y)=>x.date.localeCompare(y.date)),due=credit?Math.max(gDue(g),0):0,
+rows=byItem(g.lines).map(it=>Object.values(it.c).map(c=>{const q=c.s.reduce((s,x)=>s+x[1],0),sz=c.s.some(x=>x[0])?c.s.sort((a,b)=>si(a[0])-si(b[0])).map(([z,n])=>esc(z||'-')+' × '+n).join(', '):'',sd=[esc(c.col),sz].filter(Boolean).join(' · ');
+return`<tr><td><div class="iname">${esc(it.n)}</div>${sd?`<div class="idt">${sd}</div>`:''}</td><td class="r">${q}</td><td class="r">${R(c.p)}</td><td class="r">${R(q*c.p)}</td></tr>`}).join('')).join(''),
+stt=due<=0.01?['PAID','ok']:(pays.length?['PARTLY PAID','wr']:['UNPAID','bd']),tr=(l,v,c)=>`<div class="trw ${c||''}"><span>${l}</span><span>${v}</span></div>`,
+totals=tr('Subtotal',R(sub))+(disc?tr('Discount','− '+R(disc)):'')+tr('Total',R(total),'gt')+(credit?pays.map(p=>tr((p.data.adv?'Advance payment':'Payment received')+`<small>${fd(p.date)}</small>`,R(p.data.amount))).join('')+tr('Balance due',R(due),'due'):'');
+document.getElementById('inv').innerHTML=`<div class="ibar"><label>Invoice date<input type="date" id="idt" value="${d.date}" oninput="document.getElementById('idv').textContent=fd(this.value)"></label><button onclick="print()">Print / Save as PDF</button><button class="d" onclick="closeInv()">Close</button></div>
+<div class="sheet"><div class="gl"></div>
+<div class="ihd"><div><div class="brand">${esc(BIZ)}</div><div class="isub">Tel: ${esc(BIZ_PHONE)}${BIZ_ADDR?'<br>'+esc(BIZ_ADDR):''}</div></div><div class="imeta"><div class="ititle">INVOICE</div><div>No. <b>${esc(d.order_no||'-')}</b></div><div>Date: <span id="idv">${fd(d.date)}</span></div></div></div>
+<div class="irow"><div><div class="il">Billed to</div><div class="cn">${esc(d.customer||'-')}</div>${d.address?`<div>${esc(d.address)}</div>`:''}${d.customer_mobile?`<div>Tel: ${esc(d.customer_mobile)}</div>`:''}</div><div class="stamp ${stt[1]}">${stt[0]}</div></div>
+<table class="itab"><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead><tbody>${rows}</tbody></table>
+<div class="tot">${totals}</div><div class="ifoot">Thank you for shopping with ${esc(BIZ)}</div></div>`;
+document.body.classList.add('io');document.getElementById('inv').scrollTop=0}
 function formEv(k){if(document.getElementById('bf'))bldEv(k);const f=document.getElementById('f');
 if(f)f.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(f));if(d.unit_price!==undefined)d.amount=String(num(d.qty)*num(d.unit_price));
 if(k==='sale'){const key=vk(d),old=EDIT?E.find(e=>String(e.id)===String(EDIT)):null,av=(V[key]?.q||0)+(old&&old.kind==='sale'&&vk(old.data)===key?num(old.data.qty):0);
