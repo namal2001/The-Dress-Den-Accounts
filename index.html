@@ -25,23 +25,26 @@ button{background:var(--ac);color:#fff;border:0;cursor:pointer;width:auto;paddin
 .bar{display:flex;gap:8px;flex-wrap:wrap}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mu)}
 .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.ch .card{height:300px}
 .warn{background:#fff3cd;color:#664d03;padding:8px;border-radius:7px;margin-bottom:10px;font-size:13px}
-@media(max-width:699px){main{padding:10px}form{grid-template-columns:1fr 1fr}form button{width:100%}.grid{grid-template-columns:1fr 1fr}
+@media(max-width:699px){.mt th,.mt td{padding:9px 5px;font-size:14px}main{padding:10px}form{grid-template-columns:1fr 1fr}form button{width:100%}.grid{grid-template-columns:1fr 1fr}
 .tw{padding:6px;overflow:visible}.rt thead{display:none}.rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}.rt tr{border:1px solid var(--bd);border-radius:8px;margin-bottom:8px;padding:4px}
 .rt td{border:0;display:flex;justify-content:space-between;gap:10px;white-space:normal;text-align:right;padding:4px 8px}.rt td::before{content:attr(data-l);color:var(--mu);text-align:left;font-size:12px}.rt td[data-l=""]::before{display:none}.rt td[data-l=""]{justify-content:flex-end}}
 #bf{display:block}.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px}
 .ib{border:1px solid var(--bd);border-radius:8px;padding:10px;margin-bottom:10px;background:var(--bg)}.it{display:grid;grid-template-columns:1fr auto;gap:8px}
 .cr{border-top:1px dashed var(--bd);margin-top:10px;padding-top:10px}.ct{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-bottom:8px}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}.sg label{font-size:11px}.sg input{padding:8px 4px;text-align:center}#bf button.s{width:auto}
-@media print{#top,nav,#ov,form,button{display:none!important}body{display:block;background:#fff}}
+.xp{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:6px}.ln{margin:2px 0 6px 10px;color:var(--mu);white-space:normal}.dtc{text-align:left!important;justify-content:flex-start!important;white-space:normal!important}
+.mh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.mh h3{margin:0;flex:1 1 auto;font-size:17px}.pill{background:#2f6f5e1a;color:var(--ac);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.mx{overflow-x:auto}.mt th,.mt td{text-align:center;padding:9px 12px;font-size:15px}.mt th:first-child,.mt td:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600}
+.mt td.z{color:var(--mu);opacity:.45}.mt td.n{color:var(--rd);font-weight:700}.mt td[onclick]{cursor:pointer}.mt td[onclick]:hover{background:#2f6f5e22}.mt td.t,.mt th:last-child{font-weight:700;border-left:1px solid var(--bd)}.mt tfoot td{font-weight:700;border-top:2px solid var(--bd);border-bottom:0}
+@media print{.np{display:none!important}.mt td:first-child{position:static}#top,nav,#ov,form,button{display:none!important}body{display:block;background:#fff}}
 </style></head><body>
 <header id="top"><button id="mb" aria-label="Menu">☰</button><span>📒 The Dress Den</span></header>
 <div id="ov"></div><nav id="nav"></nav><main id="m"></main>
 <script>
 // ===== SETTINGS =====
 const BIZ='The Dress Den',SB_URL='https://qiskauymkcflvayjippc.supabase.co',SB_KEY='sb_publishable_hbtF63xmCSkxRiZOobFglg_8DMNbGTN';   // paste Supabase URL + anon key here
-
 const P=['Namal','Lahiru'];let SPLIT={Namal:50,Lahiru:50};   // profit share % is edited on the Equity page
-const PAY=['Business cash','Business bank',...P],ACC=['Cash in hand','Bank'],SIZES=['XS','S','M','L','XL','XXL','Free size'];
+const PAY=['Business cash','Business bank',...P],ACC=['Cash in hand','Bank'],SIZES=['XS','S','M','L','XL','XXL','XXXL','Free size'];
 const F=(k,t,l,o,x)=>({k,t,l:l||k[0].toUpperCase()+k.slice(1).replace(/_/g,' '),o,x:x||{}});
 const D=F('date','date'),AM=F('amount','number'),PB=F('paid_by','select','Paid by',PAY),ON=F('order_no','text','Order no.');
 const IT=r=>F('item','text','Item',0,{req:r}),CO=F('color','text','Color'),SZ=F('size','text','Size'),Q=(l,x)=>F('qty','number',l,0,{st:1,...x}),UP=F('unit_price','number','Unit price');
@@ -133,7 +136,7 @@ const dls=()=>{const u=f=>[...new Set(Object.values(V).map(v=>v[f]).filter(Boole
 function eqPanel(){const t=tot(E);
 return`<div class="card"><b>Profit sharing</b><form id="sf" style="margin-top:8px">${P.map(p=>`<div><label>${p} share %</label><input type="number" name="${p}" min="0" max="100" step="0.01" value="${SPLIT[p]}" required></div>`).join('')}<button>Save shares</button></form><p class="hint" style="margin:8px 0 0">Must total 100%. Net profit is divided by these percentages in every equity figure.</p></div>`+
 tbl(['Partner','Share','Money put in (net)','Profit share','Total equity'],P.map(p=>[p,SPLIT[p]+'%',R(t.eq[p]),R(SPLIT[p]/100*t.profit),`<b>${R(t.equity[p])}</b>`]))}
-function view(k){const c=K[k];if(!c||k==='settings')return'';const rows=E.filter(e=>e.kind===k),isL=k==='liab',isS=k==='sub',isSa=k==='sale',ed0=EDIT?E.find(e=>String(e.id)===String(EDIT)&&e.kind===k)?.data:null,ed=ed0&&ed0.unit_price===undefined&&['sale','stockin'].includes(k)?{...ed0,unit_price:num(ed0.qty)?ed0.amount/num(ed0.qty):ed0.amount}:ed0;
+function view(k){const c=K[k];if(!c||k==='settings')return'';if(k==='sale'||k==='stockin')return grpView(k);const rows=E.filter(e=>e.kind===k),isL=k==='liab',isS=k==='sub',isSa=k==='sale',ed0=EDIT?E.find(e=>String(e.id)===String(EDIT)&&e.kind===k)?.data:null,ed=ed0&&ed0.unit_price===undefined&&['sale','stockin'].includes(k)?{...ed0,unit_price:num(ed0.qty)?ed0.amount/num(ed0.qty):ed0.amount}:ed0;
 let h=`<h2>${c.n}</h2>${dls()}`;if(k==='equity')h+=eqPanel();if(HINT[k])h+=`<p class="hint">${HINT[k]}</p>`;
 h+=(['sale','stockin'].includes(k)&&!ed)?bld(k):`<form id="f" class="card">${c.f.map(f=>inp(f,ed)).join('')}<button>${ed?'Update':'Add'}</button>${ed?'<button type="button" class="s d" onclick="EDIT=null;route()">Cancel</button>':''}</form>`;
 if(['transfer','sale','equity'].includes(k)){const t=tot(E);h+=`<div class="grid">${kc('Cash in hand',R(t.cash))}${kc('Bank',R(t.bank))}${kc('Unpaid orders',R(t.recv))}</div>`}
@@ -141,26 +144,59 @@ const head=[...c.f.map(f=>f.l),...(isL?['Outstanding']:[]),...(isSa?['Balance du
 return h+tbl(head,rows.map(e=>{const d=e.data,out=isL?d.amount-E.filter(x=>x.kind==='liabpay'&&String(x.data.liab)===String(e.id)).reduce((s,x)=>s+ +x.data.amount,0):0;
 return[...c.f.map(f=>f.t==='number'?(f.k==='qty'?esc(d.qty??''):f.k==='unit_price'?R(d.unit_price??(num(d.qty)?d.amount/d.qty:d.amount)):R(d[f.k])):esc(d[f.k])),...(isL?[R(out)]:[]),...(isSa?[R(dueOf(e))]:[]),...(['sale','stockin'].includes(k)?[R(d.amount)]:[]),
 (isSa&&dueOf(e)>0?`<button class="s" onclick="receive('${e.id}')">Receive</button>`:'')+(isL?`<button class="s" onclick="repay('${e.id}')">Repay</button>`:'')+(isS?`<button class="s" onclick="paysub('${e.id}')">Pay now</button>`:'')+`<button class="s" onclick="edit('${e.id}')">Edit</button><button class="s d" onclick="del('${e.id}')">✕</button>`]}))}
-const bld=k=>`<form id="bf" class="card"><div class="hg">${K[k].f.filter(f=>BH[k].includes(f.k)).map(f=>inp(f)).join('')}</div><div id="items"></div><div class="bar" style="margin:8px 0"><button type="button" class="s" data-a="ai">+ Add item</button></div><div id="tt" class="hint"></div><button>${k==='sale'?'Save order':'Save purchase'}</button></form>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let GL={};
+async function delIds(ids){ids=ids.map(String);if(sb){const{error}=await sb.from('entries').delete().in('id',ids);if(error)return alert(error.message)}else{E=E.filter(e=>!ids.includes(String(e.id)));save()}await load()}
+const groups=k=>{const mp=new Map();E.filter(e=>e.kind===k).forEach(e=>{const d=e.data,gk=d.gid||(d.order_no?[k,e.date,nk(d.order_no),nk(d.customer),nk(d.paid_by)].join('|'):'id'+e.id);let g=mp.get(gk);if(!g){g={gk,gid:d.gid||'',lines:[],h:d};mp.set(gk,g)}g.lines.push(e)});return[...mp.values()]};
+const payOf=g=>{const ids=new Set(g.lines.map(l=>String(l.id)));return E.filter(x=>x.kind==='salepay'&&((g.gid&&x.data.gid===g.gid)||ids.has(String(x.data.sale))))};
+const gTot=g=>({pcs:g.lines.reduce((s,l)=>s+num(l.data.qty),0),amt:g.lines.reduce((s,l)=>s+num(l.data.amount),0),items:new Set(g.lines.map(l=>nk(l.data.item))).size});
+const gDue=g=>{const cr=g.lines.filter(l=>l.data.status==='Credit').reduce((s,l)=>s+num(l.data.amount),0);if(!cr)return 0;const n=g.h.order_no;return cr-payOf(g).reduce((s,x)=>s+num(x.data.amount),0)-(n?E.filter(x=>x.kind==='ret'&&x.data.account==='Reduce unpaid balance'&&x.data.order_no===n).reduce((s,x)=>s+num(x.data.amount),0):0)};
+const lp=d=>num(d.unit_price??(num(d.qty)?d.amount/d.qty:d.amount));
+function byItem(lines){const by={};lines.forEach(l=>{const d=l.data,p=lp(d),ik=nk(d.item),it=by[ik]=by[ik]||{n:d.item,c:{}},ck=nk(d.color)+'|'+p,cc=it.c[ck]=it.c[ck]||{col:d.color||'',p,s:[]};cc.s.push([d.size||'',num(d.qty)])});return Object.values(by)}
+function detail(g,pays){return byItem(g.lines).map(it=>`<b>${esc(it.n)}</b>`+Object.values(it.c).map(c=>`<div class="ln">${esc(c.col||'-')} @ ${R(c.p)}: ${c.s.sort((a,b)=>si(a[0])-si(b[0])).map(([z,q])=>`${esc(z||'-')} × ${q}`).join(' · ')}</div>`).join('')).join('')+pays.map(p=>`<div class="ln">Received ${R(p.data.amount)} on ${p.date} (${esc(p.data.account)})</div>`).join('')}
+const tg=id=>{const e=document.getElementById(id);e.style.display=e.style.display==='none'?'':'none'};
+const editG=(k,i)=>{EDIT='g:'+GL[k][i].gk;route();scrollTo(0,0)};
+async function delG(k,i){const g=GL[k][i],ids=[...g.lines.map(l=>l.id),...(k==='sale'?payOf(g).map(x=>x.id):[])];if(!confirm(`Delete this ${k==='sale'?'order':'purchase'} (${g.lines.length} line${g.lines.length>1?'s':''})${k==='sale'&&payOf(g).length?' and its payments':''}?`))return;await delIds(ids);route()}
+async function recvG(i){const g=GL.sale[i],due=gDue(g),x=+prompt('Amount received from '+g.h.customer+' (due '+due+')',due);if(!x)return;const ac=confirm('OK = received in Cash in hand\nCancel = received in Bank')?'Cash in hand':'Bank';await add('salepay',{sale:g.lines[0].id,...(g.gid?{gid:g.gid}:{}),customer:g.h.customer,order_no:g.h.order_no,amount:x,account:ac});route()}
+function grpView(k){const c=K[k],isSa=k==='sale',G=groups(k);GL[k]=G;const eg=String(EDIT||'').startsWith('g:')?G.find(g=>g.gk===EDIT.slice(2)):null;
+let h=`<h2>${c.n}</h2>${dls()}<p class="hint">${HINT[k]}</p>`+bld(k,eg);
+if(isSa){const t=tot(E);h+=`<div class="grid">${kc('Cash in hand',R(t.cash))}${kc('Bank',R(t.bank))}${kc('Unpaid orders',R(t.recv))}</div>`}
+const head=isSa?['Date','Order no.','Customer','Items','Payment','Total','Balance due','']:['Date','Supplier / invoice ref','Items','Paid by','Total',''];
+let t=`<div class="card tw"><table class="rt"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`;
+G.forEach((g,i)=>{const s=gTot(g),d=g.h,due=isSa?gDue(g):0,pays=isSa?payOf(g):[],info=`${s.items} item${s.items>1?'s':''} · ${s.pcs} pcs`;
+const act=`<button class="s" onclick="tg('d${i}')">View</button>`+(due>0.01?`<button class="s" onclick="recvG(${i})">Receive</button>`:'')+`<button class="s" onclick="editG('${k}',${i})">Edit</button><button class="s d" onclick="delG('${k}',${i})">✕</button>`;
+const cells=isSa?[g.lines[0].date,esc(d.order_no),esc(d.customer),info,esc(d.status||'Paid'),R(s.amt),R(due),act]:[g.lines[0].date,esc(d.order_no),info,esc(d.paid_by),R(s.amt),act];
+t+=`<tr>${cells.map((x,j)=>`<td data-l="${esc(head[j])}">${x}</td>`).join('')}</tr><tr id="d${i}" style="display:none"><td class="dtc" colspan="${head.length}" data-l="">${detail(g,pays)}</td></tr>`});
+return h+t+(G.length?'':'<tr><td>No records yet</td></tr>')+'</tbody></table></div>'}
+const bld=(k,eg)=>`<form id="bf" class="card">${eg?`<b>Editing ${k==='sale'?'order':'purchase'} ${esc(eg.h.order_no||'')}</b>`:''}<div class="hg">${K[k].f.filter(f=>BH[k].includes(f.k)).map(f=>inp(f,eg?eg.h:undefined)).join('')}</div><div id="items"></div><div class="bar" style="margin:8px 0"><button type="button" class="s" data-a="ai">+ Add item</button></div><div id="tt" class="hint"></div><div class="bar"><button>${eg?'Save changes':(k==='sale'?'Save order':'Save purchase')}</button>${eg?'<button type="button" class="s d" onclick="EDIT=null;route()">Cancel</button>':''}</div></form>`;
 const itemHTML=()=>`<div class="ib"><div class="it"><input class="in" placeholder="Item name (e.g. Male T-shirt)" list="dl-item" autocomplete="off"><button type="button" class="s d" data-a="ri">Remove item</button></div><div class="cl"></div><button type="button" class="s" data-a="ac" style="margin-top:8px">+ Add color</button></div>`;
-const colorHTML=()=>`<div class="cr"><div class="ct"><input class="co" placeholder="Color" list="dl-color" autocomplete="off"><input class="pr" type="number" min="0" step="0.01" placeholder="Unit price"><button type="button" class="s d" data-a="rc">✕</button></div><div class="sg">${SIZES.slice(0,6).map(z=>`<label>${z}<input class="sq" data-s="${z}" type="number" min="0" step="1"></label>`).join('')}<label>Other size<input class="os" placeholder="e.g. Free size"></label><label>Qty<input class="oq" type="number" min="0" step="1"></label></div></div>`;
+const pairHTML=(n,q)=>`<div class="xp"><label>Other size<input class="os" placeholder="e.g. A4" value="${esc(n)}"></label><label>Qty<input class="oq" type="number" min="0" step="1" value="${esc(q)}"></label></div>`;
+const colorHTML=()=>`<div class="cr"><div class="ct"><input class="co" placeholder="Color" list="dl-color" autocomplete="off"><input class="pr" type="number" min="0" step="0.01" placeholder="Unit price"><button type="button" class="s d" data-a="rc">✕</button></div><div class="sg">${SIZES.slice(0,7).map(z=>`<label>${z}<input class="sq" data-s="${z}" type="number" min="0" step="1"></label>`).join('')}</div><button type="button" class="s" data-a="as" style="margin-top:6px">+ Add size</button></div>`;
 function collect(){const L=[];document.querySelectorAll('#items .ib').forEach(ib=>{const item=ib.querySelector('.in').value.trim();ib.querySelectorAll('.cr').forEach(cr=>{const color=cr.querySelector('.co').value.trim(),pv=cr.querySelector('.pr').value,price=pv===''?null:num(pv);
 const push=(size,q)=>{q=num(q);if(q>0)L.push({item,color,size,qty:q,price})};
-cr.querySelectorAll('.sq').forEach(i=>push(i.dataset.s,i.value));push(cr.querySelector('.os').value.trim(),cr.querySelector('.oq').value)})});return L}
-function bldEv(k){const bf=document.getElementById('bf'),box=document.getElementById('items');
-const addColor=ib=>ib.querySelector('.cl').insertAdjacentHTML('beforeend',colorHTML()),addItem=()=>{box.insertAdjacentHTML('beforeend',itemHTML());addColor(box.lastElementChild)};
-const sum=()=>{const L=collect();document.getElementById('tt').textContent=`${L.reduce((s,l)=>s+l.qty,0)} pieces · ${R(L.reduce((s,l)=>s+l.qty*num(l.price),0))}`};
-addItem();sum();
+cr.querySelectorAll('.sq').forEach(i=>push(i.dataset.s,i.value));cr.querySelectorAll('.xp').forEach(x=>push(x.querySelector('.os').value.trim(),x.querySelector('.oq').value))})});return L}
+function bldEv(k){const bf=document.getElementById('bf'),box=document.getElementById('items'),eg=String(EDIT||'').startsWith('g:')?groups(k).find(g=>g.gk===EDIT.slice(2)):null;
+const addPair=(cr,n='',q='')=>cr.querySelector('.sg').insertAdjacentHTML('beforeend',pairHTML(n,q)),
+newColor=ib=>{const cl=ib.querySelector('.cl');cl.insertAdjacentHTML('beforeend',colorHTML());return cl.lastElementChild},
+addColor=ib=>{const cr=newColor(ib);addPair(cr);return cr},
+addItem=auto=>{box.insertAdjacentHTML('beforeend',itemHTML());const ib=box.lastElementChild;if(auto!==false)addColor(ib);return ib},
+sum=()=>{const L=collect();document.getElementById('tt').textContent=`${L.reduce((s,l)=>s+l.qty,0)} pieces · ${R(L.reduce((s,l)=>s+l.qty*num(l.price),0))}`};
+if(eg)byItem(eg.lines).forEach(it=>{const ib=addItem(false);ib.querySelector('.in').value=it.n;Object.values(it.c).forEach(c=>{const cr=newColor(ib);cr.querySelector('.co').value=c.col;cr.querySelector('.pr').value=c.p;
+c.s.forEach(([z,q])=>{const i=[...cr.querySelectorAll('.sq')].find(x=>nk(x.dataset.s)===nk(z)&&!x.value);if(i)i.value=q;else addPair(cr,z,q)})})});else addItem();
+sum();
 bf.onclick=e=>{const a=e.target.dataset.a;if(!a)return;const ib=e.target.closest('.ib');
-if(a==='ai')addItem();else if(a==='ac')addColor(ib);else if(a==='rc'){e.target.closest('.cr').remove();if(!ib.querySelector('.cr'))addColor(ib)}else if(a==='ri'){ib.remove();if(!box.children.length)addItem()}sum()};
+if(a==='ai')addItem();else if(a==='ac')addColor(ib);else if(a==='as')addPair(e.target.closest('.cr'));else if(a==='rc'){e.target.closest('.cr').remove();if(!ib.querySelector('.cr'))addColor(ib)}else if(a==='ri'){ib.remove();if(!box.children.length)addItem()}sum()};
 bf.oninput=sum;
 bf.onsubmit=async ev=>{ev.preventDefault();const L=collect();if(!L.length)return alert('Enter at least one quantity.');
 const nn=L.find(l=>!l.item);if(nn)return alert('Every item needs a name.');const np=L.find(l=>l.price===null);if(np)return alert(`Enter a unit price for ${np.item} ${np.color}`);
-if(k==='sale'){const need={};L.forEach(l=>need[vk(l)]=(need[vk(l)]||0)+l.qty);
-const short=Object.entries(need).filter(([key,n])=>n>(V[key]?.q||0)).map(([key,n])=>{const l=L.find(x=>vk(x)===key);return`${l.item} ${l.color} ${l.size}: need ${n}, have ${V[key]?.q||0}`});
-if(short.length&&!confirm('Not enough stock:\n'+short.join('\n')+'\n\nRecord the sale anyway?'))return}
 const h=Object.fromEntries(new FormData(bf));
-if(await addMany(k,L.map(l=>({...h,item:l.item,color:l.color,size:l.size,qty:l.qty,unit_price:l.price,amount:l.qty*l.price}))))route()}}
+if(k==='sale'){const need={},old={};L.forEach(l=>need[vk(l)]=(need[vk(l)]||0)+l.qty);if(eg)eg.lines.forEach(l=>old[vk(l.data)]=(old[vk(l.data)]||0)+num(l.data.qty));
+const short=Object.entries(need).filter(([key,n])=>n>(V[key]?.q||0)+(old[key]||0)).map(([key,n])=>{const l=L.find(x=>vk(x)===key);return`${l.item} ${l.color} ${l.size}: need ${n}, have ${(V[key]?.q||0)+(old[key]||0)}`});
+if(short.length&&!confirm('Not enough stock:\n'+short.join('\n')+'\n\nRecord the sale anyway?'))return}
+const gid=eg?(eg.gid||uid()):uid();
+if(eg&&k==='sale'){const pays=payOf(eg);if(h.status!=='Credit'&&pays.length)return alert('This order already has customer payments. Keep it as Credit, or delete the order and re-add it.');if(!eg.gid)for(const p of pays)await upd(p.id,{gid})}
+const oldIds=eg?eg.lines.map(l=>l.id):[];
+if(await addMany(k,L.map(l=>({...h,gid,item:l.item,color:l.color,size:l.size,qty:l.qty,unit_price:l.price,amount:l.qty*l.price})))){if(oldIds.length)await delIds(oldIds);EDIT=null;route()}}}
 function formEv(k){if(document.getElementById('bf'))bldEv(k);const f=document.getElementById('f');
 if(f)f.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(f));if(d.unit_price!==undefined)d.amount=String(num(d.qty)*num(d.unit_price));
 if(k==='sale'){const key=vk(d),old=EDIT?E.find(e=>String(e.id)===String(EDIT)):null,av=(V[key]?.q||0)+(old&&old.kind==='sale'&&vk(old.data)===key?num(old.data.qty):0);
@@ -172,17 +208,29 @@ async function repay(id){const x=+prompt('Repay amount');if(!x)return;const ac=c
 async function receive(id){const e=E.find(x=>String(x.id)===String(id)),due=dueOf(e),x=+prompt('Amount received from '+e.data.customer+' (due '+due+')',due);if(!x)return;const ac=confirm('OK = received in Cash in hand\nCancel = received in Bank')?'Cash in hand':'Bank';await add('salepay',{sale:id,customer:e.data.customer,order_no:e.data.order_no,amount:x,account:ac});route()}
 async function paysub(id){const e=E.find(x=>String(x.id)===String(id)).data;if(!confirm(`Record ${R(e.amount)} payment for ${e.name}?`))return;await add('expense',{category:'Subscription',description:e.name,amount:e.amount,paid_by:e.paid_by});alert('Recorded as an expense')}
 // ----- stock page -----
-function stockPage(){const rows=stockRows(),by={},st=stockTot();rows.forEach(v=>(by[nk(v.item)]=by[nk(v.item)]||{n:v.item,r:[]}).r.push(v));
-let h=`<h2>Stock</h2><div class="grid">${kc('Pieces in stock',st.pcs)}${kc('Stock value (at cost)',R(st.val))}${kc('Items',Object.keys(by).length)}</div><div class="card bar"><button id="sc">Download stock CSV</button><button id="sp">Print / Save PDF</button></div>`;
-if(!rows.length)h+='<div class="card mu">No stock yet. Add a purchase under Stock Purchases.</div>';
-Object.values(by).forEach(g=>{const cols={};g.r.forEach(v=>cols[v.color||'(no color)']=(cols[v.color||'(no color)']||0)+v.q);const q=g.r.reduce((s,v)=>s+v.q,0),val=g.r.reduce((s,v)=>s+(v.q>0?v.v:0),0);
-h+=`<h3 style="margin-top:14px">${esc(g.n)}</h3><div class="hint">${q} pcs · ${R(val)} · ${Object.entries(cols).map(([c,n])=>esc(c)+': '+n).join(' · ')}</div>`+
-tbl(['Color','Size','In stock','Avg cost','Value',''],g.r.map(v=>[esc(v.color||'-'),esc(v.size||'-'),v.q<=0?`<b style="color:var(--rd)">${v.q}</b>`:v.q,R(v.q>0?v.v/v.q:v.u),R(v.q>0?v.v:0),`<button class="s" onclick="setCount('${encodeURIComponent(v.k)}')">Set count</button>`]))});
-return h}
+let STK={q:'',all:false,mode:'qty'},SV=[];
+function stockBody(){SV=[];const rows=stockRows().filter(v=>!STK.q||nk(v.item).includes(nk(STK.q))),by={};rows.forEach(v=>(by[nk(v.item)]=by[nk(v.item)]||{n:v.item,r:[]}).r.push(v));
+let h='',hidden=0;const val=STK.mode==='val',fmt=n=>Math.round(n).toLocaleString('en-LK');
+Object.values(by).forEach(g=>{const q=g.r.reduce((s,v)=>s+v.q,0),tv=g.r.reduce((s,v)=>s+(v.q>0?v.v:0),0);
+if(q<=0&&!STK.all&&!g.r.some(v=>v.q<0)){hidden++;return}
+const cols={};g.r.forEach(v=>(cols[nk(v.color)]=cols[nk(v.color)]||{c:v.color,v:{}}).v[nk(v.size)]=v);
+let colors=Object.values(cols).sort((a,b)=>a.c.localeCompare(b.c));if(!STK.all)colors=colors.filter(c=>Object.values(c.v).some(v=>v.q!==0));
+let sizes=[...new Set(g.r.map(v=>v.size))].sort((a,b)=>si(a)-si(b)||a.localeCompare(b));if(!STK.all)sizes=sizes.filter(z=>colors.some(c=>c.v[nk(z)]&&c.v[nk(z)].q!==0));
+const num_=v=>val?(v.q>0?v.v:0):v.q,cell=v=>{if(!v)return'<td class="z">·</td>';const i=SV.push(v)-1,x=num_(v);return`<td class="${x<0?'n':x===0?'z':''}" onclick="setCountI(${i})" title="Click to set count">${x===0?'·':fmt(x)}</td>`};
+const rt=c=>Object.values(c.v).reduce((s,v)=>s+num_(v),0),st=z=>colors.reduce((s,c)=>s+(c.v[nk(z)]?num_(c.v[nk(z)]):0),0);
+h+=`<div class="card"><div class="mh"><h3>${esc(g.n)}</h3><span class="pill">${q} pcs</span><span class="pill">${R(tv)}</span></div><div class="mx"><table class="mt"><thead><tr><th>Color</th>${sizes.map(z=>`<th>${esc(sizes.length===1&&!z?(val?'Value':'Qty'):z||'No size')}</th>`).join('')}<th>Total</th></tr></thead><tbody>`+
+colors.map(c=>`<tr><td>${esc(c.c||'-')}</td>${sizes.map(z=>cell(c.v[nk(z)])).join('')}<td class="t">${fmt(rt(c))}</td></tr>`).join('')+
+`</tbody><tfoot><tr><td>Total</td>${sizes.map(z=>`<td>${fmt(st(z))}</td>`).join('')}<td>${fmt(colors.reduce((s,c)=>s+rt(c),0))}</td></tr></tfoot></table></div></div>`});
+if(!h)h='<div class="card mu">Nothing to show. '+(rows.length?'All matching items are out of stock.':'Add a purchase under Stock Purchases.')+'</div>';
+return(hidden?`<p class="hint">${hidden} out-of-stock item${hidden>1?'s':''} hidden. Tick “Show out of stock” to see ${hidden>1?'them':'it'}.</p>`:'')+h+`<p class="hint np">${val?'Figures are stock value in Rs at cost.':'Figures are pieces.'} Tap a number to set the counted quantity.</p>`}
+function stockPage(){const rows=stockRows(),st=stockTot(),its={};rows.forEach(v=>its[nk(v.item)]=(its[nk(v.item)]||0)+v.q);const inS=Object.values(its).filter(q=>q>0).length;
+return`<h2>Stock</h2><div class="grid">${kc('Pieces in stock',st.pcs)}${kc('Stock value (at cost)',R(st.val))}${kc('Items in stock',inS)}${kc('Items out of stock',Object.keys(its).length-inS)}</div>
+<div class="card np"><div class="hg"><div><label>Search item</label><input id="ssq" value="${esc(STK.q)}" placeholder="Type an item name"></div><div><label>Show figures as</label><select id="ssm"><option value="qty"${STK.mode==='qty'?' selected':''}>Pieces</option><option value="val"${STK.mode==='val'?' selected':''}>Value (Rs, at cost)</option></select></div><div style="display:flex;align-items:end"><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx)"><input type="checkbox" id="ssa" style="width:auto"${STK.all?' checked':''}> Show out of stock</label></div></div><div class="bar"><button id="sc">Download stock CSV</button><button id="sp">Print / Save PDF</button></div></div><div id="sres">${stockBody()}</div>`}
+async function setCountI(i){const v=SV[i],x=prompt(`Counted quantity for ${v.item} ${v.color} ${v.size}\n(system shows ${v.q})`,v.q);if(x===null||x===''||isNaN(x))return;const diff=+x-v.q;if(!diff)return;await add('stockadj',{item:v.item,color:v.color,size:v.size,qty:diff,reason:'Count correction',note:'Set count to '+x});route()}
 async function setCount(ek){const v=V[decodeURIComponent(ek)],x=prompt(`Counted quantity for ${v.item} ${v.color} ${v.size}\n(system shows ${v.q})`,v.q);if(x===null||x===''||isNaN(x))return;const diff=+x-v.q;if(!diff)return;await add('stockadj',{item:v.item,color:v.color,size:v.size,qty:diff,reason:'Count correction',note:'Set count to '+x});route()}
 function dl(name,head,rows){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',t=[head,...rows].map(r=>r.map(q).join(',')).join('\n'),x=document.createElement('a');x.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));x.download=name;x.click()}
 const stockCSV=()=>dl('stock_report_'+today()+'.csv',['Item','Color','Size','Qty in stock','Avg cost','Stock value'],stockRows().map(v=>[v.item,v.color,v.size,v.q,(v.q>0?v.v/v.q:v.u).toFixed(2),(v.q>0?v.v:0).toFixed(2)]));
-function stockEv(){document.getElementById('sc').onclick=stockCSV;document.getElementById('sp').onclick=()=>print()}
+function stockEv(){const g=id=>document.getElementById(id),rf=()=>g('sres').innerHTML=stockBody();g('sc').onclick=stockCSV;g('sp').onclick=()=>print();g('ssq').oninput=e=>{STK.q=e.target.value;rf()};g('ssm').onchange=e=>{STK.mode=e.target.value;rf()};g('ssa').onchange=e=>{STK.all=e.target.checked;rf()}}
 // ----- dashboard -----
 function dash(){const t=tot(E),st=stockTot();
 return`<h2>Dashboard</h2><div class="grid">${kc('Cash in hand',R(t.cash))}${kc('Bank balance',R(t.bank))}${kc('Total money',R(t.cash+t.bank))}${kc('Unpaid orders (receivable)',R(t.recv))}${kc('Stock value',R(st.val))}${kc('Pieces in stock',st.pcs)}${kc('Sales',R(t.sales))}${kc('Returns',R(t.ret))}${kc('Cost of goods sold',R(t.cogs))}${kc('Expenses',R(t.exp))}${kc('Advertising',R(t.ad))}${kc('Stock write-offs',R(t.adj))}${kc('Net profit',R(t.profit))}${kc('Fixed assets',R(t.asset))}${kc('Liabilities',R(t.liab))}${P.map(p=>kc('Equity – '+p,R(t.equity[p]))).join('')}</div>
@@ -195,7 +243,7 @@ new Chart(c2,{type:'doughnut',data:{labels:Object.keys(cat),datasets:[{data:Obje
 new Chart(c3,{type:'doughnut',data:{labels:['Cash in hand','Bank'],datasets:[{data:[Math.max(t.cash,0),Math.max(t.bank,0)],backgroundColor:['#c9884a','#2f6f5e']}]},options:{maintainAspectRatio:false,plugins:{title:{display:true,text:'Where the money is'}}}})}
 // ----- reports -----
 let RF={from:today().slice(0,8)+'01',to:today(),kind:'all'};
-const rrows=()=>E.filter(e=>e.kind!=='settings'&&e.date>=RF.from&&e.date<=RF.to&&(RF.kind==='all'||e.kind===RF.kind)).map(e=>({date:e.date,type:K[e.kind].n,details:Object.entries(e.data).filter(([k])=>!['date','amount'].includes(k)).map(([k,v])=>v).join(' | '),amount:num(e.data.amount)}));
+const rrows=()=>E.filter(e=>e.kind!=='settings'&&e.date>=RF.from&&e.date<=RF.to&&(RF.kind==='all'||e.kind===RF.kind)).map(e=>({date:e.date,type:K[e.kind].n,details:Object.entries(e.data).filter(([k])=>!['date','amount','gid'].includes(k)).map(([k,v])=>v).join(' | '),amount:num(e.data.amount)}));
 function rep(){const t=tot(E.filter(e=>e.date>=RF.from&&e.date<=RF.to)),rows=rrows();
 return`<h2>Reports</h2><form id="rf" class="card"><div><label>From</label><input type="date" name="from" value="${RF.from}"></div><div><label>To</label><input type="date" name="to" value="${RF.to}"></div><div><label>Type</label><select name="kind"><option value="all">All</option>${Object.keys(K).filter(k=>k!=='settings').map(k=>`<option value="${k}"${RF.kind===k?' selected':''}>${K[k].n}</option>`).join('')}</select></div><button type="button" id="csv">Download CSV</button><button type="button" id="scsv">Stock report CSV</button><button type="button" id="pr">Print / Save PDF</button></form>
 <div class="grid">${kc('Sales',R(t.sales))}${kc('Returns',R(t.ret))}${kc('Cost of goods sold',R(t.cogs))}${kc('Expenses + Ads',R(t.exp+t.ad))}${kc('Net profit',R(t.profit))}</div>`+
