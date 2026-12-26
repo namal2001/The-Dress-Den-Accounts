@@ -51,11 +51,20 @@ button{background:var(--ac);color:#fff;border:0;cursor:pointer;width:auto;paddin
 .trw.gt{font:600 17px Georgia,serif;color:#2b2b2b;border-top:1px solid #2b2b2b;margin-top:6px;padding-top:8px}.trw.due{background:#f7f1e3;color:#2b2b2b;font-weight:700;padding:9px 12px;margin:8px -12px 0;border-radius:3px}
 .ifoot{margin-top:34px;padding-top:14px;border-top:1px solid #e6dfd0;text-align:center;color:#999;font:italic 13px Georgia,serif}
 @media(max-width:699px){.sheet .itab th.r,.sheet .itab td.r{padding-left:12px}.sheet .itab td{font-size:13px}.sheet{padding:0 18px 22px}.sheet .gl{margin:0 -18px 22px}.brand{font-size:23px}.imeta{text-align:left}}
+nav a.sub{padding-left:34px;font-size:15px}#npf{display:block}#npf button{margin-top:10px}
+.scn{background:var(--bg);border:1px dashed var(--ac);border-radius:8px;padding:10px;margin-bottom:10px}.scb{display:flex;gap:8px;margin-top:4px}.scb input{flex:1}
+.sr{display:grid;grid-template-columns:1fr 80px 110px auto;gap:8px;align-items:end;border-bottom:1px solid var(--bd);padding:8px 0}.sn span{display:block;color:var(--mu)}.sn small{color:var(--mu)}
+#cam{position:fixed;inset:0;background:#000;z-index:200;display:flex;flex-direction:column}#cam video{flex:1;min-height:0;width:100%;object-fit:cover}.cm{display:flex;gap:10px;align-items:center;padding:12px;background:#111;color:#fff}.cm span{flex:1}
+#lab{display:none;position:fixed;inset:0;z-index:100;background:#e9e7e1;overflow:auto;padding:12px}body.lb #lab{display:block}.labs{display:flex;flex-wrap:wrap;gap:6px;max-width:900px;margin:auto}
+.lbl{background:#fff;color:#000;width:var(--lw);height:var(--lh);padding:1.2mm 1.5mm;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px dotted #bbb;font-family:Arial,sans-serif;text-align:center;box-sizing:border-box}
+.lb1{font-weight:700;font-size:calc(var(--lh)*.115);line-height:1.1;max-height:2.3em;overflow:hidden}.lb2{font-size:calc(var(--lh)*.1)}.lbb{flex:1;min-height:0;margin:.5mm 0}.lb3{font-size:calc(var(--lh)*.1);letter-spacing:.15em}
+@media(max-width:699px){.sr{grid-template-columns:1fr 1fr auto}.sn{grid-column:1/-1}}
+@media print{body.lb main,body.lb nav,body.lb #top,body.lb #ov{display:none!important}body.lb #lab{position:static;background:#fff;padding:0;overflow:visible}.labs{display:block;max-width:none}.labs.one .lbl{border:0;break-after:page;page-break-after:always}.labs.one .lbl:last-child{break-after:auto;page-break-after:auto}.labs.a4{display:grid;grid-template-columns:repeat(3,var(--lw));gap:0 2.5mm}.labs.a4 .lbl{border:0;break-inside:avoid}}
 @media print{body.io main,body.io nav,body.io #top,body.io #ov{display:none!important}#inv{position:static;background:#fff;padding:0;overflow:visible}.sheet{max-width:none;padding:0;box-shadow:none}.sheet .gl{margin:0 0 24px}.ibar{display:none!important}body{background:#fff}
 .np{display:none!important}.mt td:first-child{position:static}#top,nav,#ov,form,button{display:none!important}body{display:block;background:#fff}}
-</style></head><body>
+</style><style id="pgs"></style></head><body>
 <header id="top"><button id="mb" aria-label="Menu">☰</button><span>📒 The Dress Den</span></header>
-<div id="ov"></div><nav id="nav"></nav><main id="m"></main><div id="inv"></div>
+<div id="ov"></div><nav id="nav"></nav><main id="m"></main><div id="inv"></div><div id="lab"></div>
 <script>
 // ===== SETTINGS =====
 const BIZ='The Dress Den',SB_URL='https://qiskauymkcflvayjippc.supabase.co',SB_KEY='sb_publishable_hbtF63xmCSkxRiZOobFglg_8DMNbGTN';   // paste Supabase URL + anon key here
@@ -77,14 +86,14 @@ asset:{n:'Assets',f:[D,F('name','text','Asset',0,{req:1}),F('amount','number','V
 liab:{n:'Liabilities',f:[D,F('name','text','Liability / lender',0,{req:1}),AM,F('account','select','Received in',[...ACC,'None'])]},
 equity:{n:'Equity',f:[D,F('partner','select','Partner',P),F('type','select','Type',['Invest','Withdraw']),AM,F('account','select','Account',ACC)]},
 transfer:{n:'Cash ⇄ Bank',f:[D,F('dir','select','Direction',['Cash in hand → Bank','Bank → Cash in hand']),AM,F('note','text')]},
-liabpay:{n:'Liability payments',f:[]},salepay:{n:'Customer payments',f:[]},settings:{n:'Settings',f:[]}};
+liabpay:{n:'Liability payments',f:[]},barcode:{n:'Barcodes',f:[]},salepay:{n:'Customer payments',f:[]},settings:{n:'Settings',f:[]}};
 const BH={sale:['date','order_no','customer','customer_mobile','address','status','account','discount','advance'],stockin:['date','order_no','paid_by']};
 const HINT={sale:'Add several items, colors and sizes in one order. Stock is reduced automatically. Use the Invoice button on a saved order to print or save it as PDF. Different price for one size? Add the same color again with that price.',
 stockin:'Add several items, colors and sizes in one purchase. Stock goes up automatically. Opening stock? Record it here, paid by the partner who owns it.',
 stockadj:'Use + to add stock, − to remove (damage, loss, recount). Tip: the Stock page has a quick “Set count” button.'};
-const pages=[['dash','Dashboard'],['sale','Sales & Orders'],['stock','Stock'],['stockin','Stock Purchases'],['stockadj','Stock Adjustments'],['expense','Expenses'],['ad','Advertisements'],['ret','Returns'],['sub','Subscriptions'],['asset','Assets'],['liab','Liabilities'],['equity','Equity'],['transfer','Cash ⇄ Bank'],['rep','Reports']];
+const pages=[['dash','Dashboard'],['sale','Sales & Orders'],['stock','Stock'],['barcode','Barcodes',1],['stockin','Stock Purchases',1],['stockadj','Stock Adjustments',1],['expense','Expenses'],['ad','Advertisements'],['ret','Returns'],['sub','Subscriptions'],['asset','Assets'],['liab','Liabilities'],['equity','Equity'],['transfer','Cash ⇄ Bank'],['rep','Reports']];
 // ===== HELPERS / DATA =====
-const sb=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;let E=[],V={},COST={},EDIT=null;
+const sb=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;let E=[],V={},COST={},EDIT=null,BCD={},VC={};
 const today=()=>new Date().toISOString().slice(0,10),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const R=n=>'Rs '+(+n||0).toLocaleString('en-LK',{maximumFractionDigits:2}),num=x=>+x||0,nk=s=>String(s||'').trim().toLowerCase(),vk=d=>[d.item,d.color,d.size].map(nk).join('|');
 const srt=()=>E.sort((x,y)=>y.date.localeCompare(x.date)||String(y.id).localeCompare(String(x.id)));
@@ -101,7 +110,7 @@ async function del(id){if(!confirm('Delete this record (and its linked payments)
 if(sb){const{error}=await sb.from('entries').delete().in('id',ids);if(error)return alert(error.message)}else{E=E.filter(e=>!ids.includes(String(e.id)));save()}await load();route()}
 function edit(id){EDIT=id;route();scrollTo(0,0)}
 // ===== STOCK (moving-average cost, oldest entry first) =====
-function reindex(){V={};COST={};const DI={},DC={},DS={},dn=(M,x)=>M[nk(x)]??=String(x||'').trim();const st=E.find(e=>e.kind==='settings');SPLIT=st?{Namal:num(st.data.Namal),Lahiru:num(st.data.Lahiru)}:{Namal:50,Lahiru:50};
+function reindex(){V={};COST={};BCD={};VC={};[...E].filter(e=>e.kind==='barcode'&&e.data.code).sort((x,y)=>x.date.localeCompare(y.date)||num(x.id)-num(y.id)).forEach(e=>{const d=e.data,k=vk(d);if(VC[k])delete BCD[VC[k]];BCD[d.code]={k,item:d.item,color:d.color||'',size:d.size||''};VC[k]=d.code});const DI={},DC={},DS={},dn=(M,x)=>M[nk(x)]??=String(x||'').trim();const st=E.find(e=>e.kind==='settings');SPLIT=st?{Namal:num(st.data.Namal),Lahiru:num(st.data.Lahiru)}:{Namal:50,Lahiru:50};
 [...E].sort((x,y)=>x.date.localeCompare(y.date)||num(x.id)-num(y.id)).forEach(e=>{const d=e.data,q=num(d.qty);
 if(!['stockin','sale','ret','stockadj'].includes(e.kind)||!nk(d.item))return;
 const k=vk(d),v=V[k]=V[k]||{k,q:0,v:0,u:0};v.item=dn(DI,d.item);v.color=dn(DC,d.color);v.size=dn(DS,d.size);
@@ -141,10 +150,10 @@ const nav=document.getElementById('nav'),m=document.getElementById('m'),ov=docum
 const tbl=(h,rows)=>`<div class="card tw"><table class="rt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(h[i]||'')}">${c}</td>`).join('')}</tr>`).join('')||'<tr><td>No records yet</td></tr>'}</tbody></table></div>`;
 const kc=(l,v)=>`<div class="k"><small>${l}</small><b>${v}</b></div>`;
 function route(){const h=(location.hash||'#dash').slice(1);nav.classList.remove('open');ov.classList.remove('open');
-nav.innerHTML='<b>📒 '+esc(BIZ)+'</b>'+pages.map(p=>`<a href="#${p[0]}" class="${p[0]===h?'on':''}">${p[1]}</a>`).join('');
+nav.innerHTML='<b>📒 '+esc(BIZ)+'</b>'+pages.map(p=>`<a href="#${p[0]}" class="${p[0]===h?'on':''}${p[2]?' sub':''}">${p[1]}</a>`).join('');
 if(window.Chart&&Chart.getChart)document.querySelectorAll('canvas').forEach(c=>Chart.getChart(c)?.destroy());
-m.innerHTML=(sb?'':'<div class="warn">Demo mode: data is saved only in this browser. Add your Supabase URL and key in the file to use the shared free database.</div>')+(h==='dash'?dash():h==='rep'?rep():h==='stock'?stockPage():view(h));
-if(h==='dash')charts();else if(h==='rep')repEv();else if(h==='stock')stockEv();else formEv(h)}
+m.innerHTML=(sb?'':'<div class="warn">Demo mode: data is saved only in this browser. Add your Supabase URL and key in the file to use the shared free database.</div>')+(h==='dash'?dash():h==='rep'?rep():h==='stock'?stockPage():h==='barcode'?barcodePage():view(h));
+if(h==='dash')charts();else if(h==='rep')repEv();else if(h==='stock')stockEv();else if(h==='barcode')barcodeEv();else formEv(h)}
 function inp(f,d){const c=(d||{})[f.k],v=c!==undefined?c:(f.t==='date'?today():''),x=f.x;let el;
 if(f.t==='select'){const o=f.o.includes(v)||v===''?f.o:[v,...f.o];el=`<select name="${f.k}">${o.map(z=>`<option${z===v?' selected':''}>${z}</option>`).join('')}</select>`}
 else el=`<input name="${f.k}" type="${f.t}" value="${esc(v)}"${['item','color','size'].includes(f.k)?` list="dl-${f.k}" autocomplete="off"`:''}${f.t==='number'?` step="${x.st||'0.01'}"${x.neg?'':' min="0"'}${x.opt?'':' required'}`:''}${x.req?' required':''}>`;
@@ -186,13 +195,14 @@ const act=`<button class="s" onclick="tg('d${i}')">View</button>`+(isSa?`<button
 const cells=isSa?[g.lines[0].date,esc(d.order_no),esc(d.customer),info,esc(d.status||'Paid'),R(s.amt),R(due),act]:[g.lines[0].date,esc(d.order_no),info,esc(d.paid_by),R(s.amt),act];
 t+=`<tr>${cells.map((x,j)=>`<td data-l="${esc(head[j])}">${x}</td>`).join('')}</tr><tr id="d${i}" style="display:none"><td class="dtc" colspan="${head.length}" data-l="">${detail(g,pays)}</td></tr>`});
 return h+t+(G.length?'':'<tr><td>No records yet</td></tr>')+'</tbody></table></div>'}
-const bld=(k,eg)=>`<form id="bf" class="card">${eg?`<b>Editing ${k==='sale'?'order':'purchase'} ${esc(eg.h.order_no||'')}</b>`:''}<div class="hg">${K[k].f.filter(f=>BH[k].includes(f.k)).map(f=>inp(f,eg?{...eg.h,discount:gDisc(eg)||''}:undefined)).join('')}</div><div id="items"></div><div class="bar" style="margin:8px 0"><button type="button" class="s" data-a="ai">+ Add item</button></div><div id="tt" class="hint"></div><div class="bar"><button>${eg?'Save changes':(k==='sale'?'Save order':'Save purchase')}</button>${eg?'<button type="button" class="s d" onclick="EDIT=null;route()">Cancel</button>':''}</div></form>`;
+const bld=(k,eg)=>`<form id="bf" class="card">${eg?`<b>Editing ${k==='sale'?'order':'purchase'} ${esc(eg.h.order_no||'')}</b>`:''}<div class="hg">${K[k].f.filter(f=>BH[k].includes(f.k)).map(f=>inp(f,eg?{...eg.h,discount:gDisc(eg)||''}:undefined)).join('')}</div>${scanBox(k)}<div id="items"></div><div class="bar" style="margin:8px 0"><button type="button" class="s" data-a="ai">+ Add item</button></div><div id="tt" class="hint"></div><div class="bar"><button>${eg?'Save changes':(k==='sale'?'Save order':'Save purchase')}</button>${eg?'<button type="button" class="s d" onclick="EDIT=null;route()">Cancel</button>':''}</div></form>`;
 const itemHTML=()=>`<div class="ib"><div class="it"><input class="in" placeholder="Item name (e.g. Male T-shirt)" list="dl-item" autocomplete="off"><button type="button" class="s d" data-a="ri">Remove item</button></div><div class="cl"></div><button type="button" class="s" data-a="ac" style="margin-top:8px">+ Add color</button></div>`;
 const pairHTML=(n,q)=>`<div class="xp"><label>Other size<input class="os" placeholder="e.g. A4" value="${esc(n)}"></label><label>Qty<input class="oq" type="number" min="0" step="1" value="${esc(q)}"></label></div>`;
 const colorHTML=()=>`<div class="cr"><div class="ct"><input class="co" placeholder="Color" list="dl-color" autocomplete="off"><input class="pr" type="number" min="0" step="0.01" placeholder="Unit price"><button type="button" class="s d" data-a="rc">✕</button></div><div class="sg">${SIZES.slice(0,7).map(z=>`<label>${z}<input class="sq" data-s="${z}" type="number" min="0" step="1"></label>`).join('')}</div><button type="button" class="s" data-a="as" style="margin-top:6px">+ Add size</button></div>`;
 function collect(){const L=[];document.querySelectorAll('#items .ib').forEach(ib=>{const item=ib.querySelector('.in').value.trim();ib.querySelectorAll('.cr').forEach(cr=>{const color=cr.querySelector('.co').value.trim(),pv=cr.querySelector('.pr').value,price=pv===''?null:num(pv);
 const push=(size,q)=>{q=num(q);if(q>0)L.push({item,color,size,qty:q,price})};
-cr.querySelectorAll('.sq').forEach(i=>push(i.dataset.s,i.value));cr.querySelectorAll('.xp').forEach(x=>push(x.querySelector('.os').value.trim(),x.querySelector('.oq').value))})});return L}
+cr.querySelectorAll('.sq').forEach(i=>push(i.dataset.s,i.value));cr.querySelectorAll('.xp').forEach(x=>push(x.querySelector('.os').value.trim(),x.querySelector('.oq').value))})});
+document.querySelectorAll('#sl .sr').forEach(w=>{const q=num(w.querySelector('.sqty').value),pv=w.querySelector('.spr').value;if(q>0)L.push({item:w.dataset.i,color:w.dataset.c,size:w.dataset.z,qty:q,price:pv===''?null:num(pv)})});return L}
 function bldEv(k){const bf=document.getElementById('bf'),box=document.getElementById('items'),eg=String(EDIT||'').startsWith('g:')?groups(k).find(g=>g.gk===EDIT.slice(2)):null;
 const addPair=(cr,n='',q='')=>cr.querySelector('.sg').insertAdjacentHTML('beforeend',pairHTML(n,q)),
 newColor=ib=>{const cl=ib.querySelector('.cl');cl.insertAdjacentHTML('beforeend',colorHTML());return cl.lastElementChild},
@@ -203,8 +213,10 @@ if(eg)byItem(eg.lines).forEach(it=>{const ib=addItem(false);ib.querySelector('.i
 c.s.forEach(([z,q])=>{const i=[...cr.querySelectorAll('.sq')].find(x=>nk(x.dataset.s)===nk(z)&&!x.value);if(i)i.value=q;else addPair(cr,z,q)})})});else addItem();
 sum();
 bf.onclick=e=>{const a=e.target.dataset.a;if(!a)return;const ib=e.target.closest('.ib');
+if(a==='sa'||a==='cam'||a==='sr'){if(a==='sr')e.target.closest('.sr').remove();else if(a==='cam')camScan(c=>scanCode(k,c));else{const bx=document.getElementById('scin'),c=bx.value;bx.value='';scanCode(k,c).then(t=>{document.getElementById('scmsg').textContent=t})}sum();return}
 if(a==='ai')addItem();else if(a==='ac')addColor(ib);else if(a==='as')addPair(e.target.closest('.cr'));else if(a==='rc'){e.target.closest('.cr').remove();if(!ib.querySelector('.cr'))addColor(ib)}else if(a==='ri'){ib.remove();if(!box.children.length)addItem()}sum()};
 bf.oninput=sum;
+const sc=document.getElementById('scin');sc.onkeydown=async e=>{if(e.key==='Enter'){e.preventDefault();const c=sc.value;sc.value='';document.getElementById('scmsg').textContent=await scanCode(k,c);sc.focus()}};if(innerWidth>=900)sc.focus();
 bf.onsubmit=async ev=>{ev.preventDefault();const L=collect();if(!L.length)return alert('Enter at least one quantity.');
 const nn=L.find(l=>!l.item);if(nn)return alert('Every item needs a name.');const np=L.find(l=>l.price===null);if(np)return alert(`Enter a unit price for ${np.item} ${np.color}`);
 const {discount,advance,...h}=Object.fromEntries(new FormData(bf)),sub=L.reduce((s,l)=>s+l.qty*l.price,0);
@@ -217,7 +229,7 @@ if(eg&&k==='sale'){const pays=payOf(eg);if(h.status!=='Credit'&&pays.length)retu
 const oldIds=eg?eg.lines.map(l=>l.id):[];
 if(await addMany(k,L.map((l,i)=>({...h,gid,item:l.item,color:l.color,size:l.size,qty:l.qty,unit_price:l.price,amount:l.qty*l.price,...(k==='sale'?{discount:i?0:num(discount)}:{})})))){
 if(k==='sale'&&num(advance)>0&&h.status==='Credit'){const first=E.find(e=>e.data.gid===gid);await add('salepay',{date:h.date,sale:first?.id,gid,customer:h.customer,order_no:h.order_no,amount:num(advance),account:h.account,adv:1})}
-if(oldIds.length)await delIds(oldIds);EDIT=null;route()}}}
+if(k==='stockin')await ensureCodes(L);if(oldIds.length)await delIds(oldIds);EDIT=null;route()}}}
 const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
 function closeInv(){document.body.classList.remove('io');document.getElementById('inv').innerHTML=''}
 function invoiceG(i){const g=GL.sale[i],d=g.h,sub=g.lines.reduce((s,l)=>s+num(l.data.amount),0),disc=gDisc(g),total=sub-disc,credit=g.lines.some(l=>l.data.status==='Credit'),
@@ -233,6 +245,58 @@ document.getElementById('inv').innerHTML=`<div class="ibar"><label>Invoice date<
 <table class="itab"><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead><tbody>${rows}</tbody></table>
 <div class="tot">${totals}</div><div class="ifoot">Thank you for shopping with ${esc(BIZ)}</div></div>`;
 document.body.classList.add('io');document.getElementById('inv').scrollTop=0}
+// ===== BARCODES =====
+const C128='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function c128(t){let codes;if(/^\d+$/.test(t)&&t.length%2===0){codes=[105];for(let i=0;i<t.length;i+=2)codes.push(+t.slice(i,i+2))}else{codes=[104];for(const ch of t){const c=ch.charCodeAt(0)-32;codes.push(c>=0&&c<=94?c:0)}}
+let sm=codes[0];for(let i=1;i<codes.length;i++)sm+=codes[i]*i;codes.push(sm%103,106);let x=10;const bars=[];
+codes.forEach(c=>{const p=C128[c];for(let i=0;i<p.length;i++){const w=+p[i];if(i%2===0)bars.push([x,w]);x+=w}});return{w:x+10,bars}}
+const bcSvg=t=>{const b=c128(String(t)),h=40;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w} ${h}" preserveAspectRatio="none" shape-rendering="crispEdges" style="display:block;width:100%;height:100%"><rect width="${b.w}" height="${h}" fill="#fff"/><path fill="#000" d="${b.bars.map(([x,w])=>`M${x} 0h${w}v${h}h-${w}z`).join('')}"/></svg>`};
+const nextCode=()=>{let m=10000000;Object.keys(BCD).forEach(c=>{if(/^\d{8}$/.test(c))m=Math.max(m,+c)});return m+1};
+async function ensureCodes(list){const seen=new Set(),rows=[];let n=nextCode();list.forEach(v=>{const k=vk(v);if(VC[k]||seen.has(k)||!nk(v.item))return;seen.add(k);rows.push({item:String(v.item).trim(),color:String(v.color||'').trim(),size:String(v.size||'').trim(),code:String(n++)})});if(rows.length)await addMany('barcode',rows);return rows.length}
+const lastSale=k=>{const e=E.find(x=>x.kind==='sale'&&vk(x.data)===k);return e?lp(e.data):''};
+const scanBox=k=>`<div class="scn"><b>${k==='sale'?'Sell by barcode':'Add stock by barcode'}</b> <span class="mu">– scan, or type the code and press Enter</span><div class="scb"><input id="scin" placeholder="Barcode" autocomplete="off"><button type="button" class="s" data-a="sa">Add</button><button type="button" class="s" data-a="cam">📷 Camera</button></div><div id="scmsg" class="hint" style="margin:6px 0 0"></div><div id="sl"></div></div>`;
+function beep(ok){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.frequency.value=ok?880:220;o.connect(c.destination);o.start();setTimeout(()=>{o.stop();c.close()},ok?90:250)}catch(e){}}
+function addScan(k,b){const box=document.getElementById('sl'),r=[...box.children].find(x=>x.dataset.k===b.k);
+if(r){const q=r.querySelector('.sqty');q.value=num(q.value)+1}else{const v=V[b.k],pr=k==='stockin'?(v&&v.u>0?+v.u.toFixed(2):''):lastSale(b.k);
+box.insertAdjacentHTML('beforeend',`<div class="sr" data-k="${esc(b.k)}" data-i="${esc(b.item)}" data-c="${esc(b.color)}" data-z="${esc(b.size)}"><div class="sn"><b>${esc(b.item)}</b><span>${esc([b.color,b.size].filter(Boolean).join(' · ')||'-')}</span><small>In stock: ${v?v.q:0}</small></div><label>Qty<input class="sqty" type="number" min="1" step="1" value="1"></label><label>${k==='sale'?'Sell price':'Cost price'}<input class="spr" type="number" min="0" step="0.01" value="${pr}"></label><button type="button" class="s d" data-a="sr">✕</button></div>`)}
+document.getElementById('bf').dispatchEvent(new Event('input'));return[b.item,b.color,b.size].filter(Boolean).join(' · ')}
+async function scanCode(k,raw){const c=String(raw||'').trim();if(!c)return'';let b=BCD[c];
+if(!b){if(k!=='stockin'){beep(0);return`Unknown code ${c} – it is not registered on the Barcodes page.`}
+if(!confirm(`Code ${c} is not registered. Create a new product with this code?`)){beep(0);return'Unknown code '+c}
+const item=(prompt('Item name')||'').trim();if(!item)return'Cancelled';const color=(prompt('Color (optional)')||'').trim(),size=(prompt('Size (optional)')||'').trim(),kk=vk({item,color,size});
+if(VC[kk]){alert('That product already has barcode '+VC[kk]);return'Cancelled'}
+await add('barcode',{item,color,size,code:c});b=BCD[c];if(!b)return'Could not save the product'}
+beep(1);return'Added: '+addScan(k,b)}
+async function camScan(cb){if(!window.BarcodeDetector)return alert('Camera scanning is not supported in this browser. Use a USB or Bluetooth barcode scanner (it types the code for you), or type the code.');
+const ov=document.createElement('div');ov.id='cam';ov.innerHTML='<video playsinline muted autoplay></video><div class="cm"><span id="cmm">Point the camera at a barcode</span><button type="button" class="d">Done</button></div>';document.body.appendChild(ov);
+let stream,run=true,last='',lt=0;const stop=()=>{run=false;stream&&stream.getTracks().forEach(t=>t.stop());ov.remove()};ov.querySelector('button').onclick=stop;
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=ov.querySelector('video');v.srcObject=stream;await v.play();const det=new BarcodeDetector();
+const tick=async()=>{if(!run)return;try{const r=await det.detect(v);if(r.length){const c=r[0].rawValue,now=Date.now();if(c!==last||now-lt>2000){last=c;lt=now;document.getElementById('cmm').textContent=await cb(c)||c}}}catch(e){}setTimeout(tick,250)};tick()}catch(e){stop();alert('Could not open the camera: '+e.message)}}
+let BQ='',BSEL={},BCP={},BSZ='50x30',GBL=[];
+const SZL={'50x30':[50,30,'one'],'40x25':[40,25,'one'],'a4':[63.5,38.1,'a4']};
+function bcList(){const m={};Object.values(V).forEach(v=>m[v.k]={k:v.k,item:v.item,color:v.color,size:v.size,q:v.q,code:VC[v.k]||''});Object.entries(BCD).forEach(([c,b])=>{if(!m[b.k])m[b.k]={k:b.k,item:b.item,color:b.color,size:b.size,q:0,code:c}});
+return Object.values(m).sort((a,b)=>a.item.localeCompare(b.item)||a.color.localeCompare(b.color)||si(a.size)-si(b.size)||a.size.localeCompare(b.size))}
+function bcTable(){const q=nk(BQ);GBL=bcList().filter(v=>!q||nk([v.code,v.item,v.color,v.size].join(' ')).includes(q));
+return tbl(['Print','Item','Color','Size','Barcode','Code','In stock','Labels',''],GBL.map((v,i)=>[`<input type="checkbox" style="width:auto"${BSEL[v.k]?' checked':''} onchange="BSEL[GBL[${i}].k]=this.checked">`,esc(v.item),esc(v.color||'-'),esc(v.size||'-'),v.code?`<div style="width:150px;height:38px">${bcSvg(v.code)}</div>`:'<span class="mu">No code</span>',v.code?`<b>${esc(v.code)}</b>`:'-',v.q,`<input type="number" min="1" step="1" style="width:72px" value="${BCP[v.k]??1}" onchange="BCP[GBL[${i}].k]=Math.max(1,num(this.value))">`,`<button class="s" onclick="editCode(${i})">${v.code?'Edit code':'Add code'}</button>${v.code?`<button class="s" onclick="printOne(${i})">Print</button>`:''}`]))}
+function barcodePage(){const miss=bcList().filter(v=>!v.code).length;
+return`<h2>Barcodes</h2>${dls()}<p class="hint">Every product (item + color + size) has its own unique barcode. Print the labels, stick them on the goods, then scan or type the code when you add stock or make a sale.</p>
+<form id="npf" class="card"><b>New product</b><div class="hg" style="margin-top:8px">${inp(IT(1))}${inp(CO)}${inp(SZ)}<div><label>Code (leave blank to auto-generate)</label><input name="code" autocomplete="off"></div></div><button>Create barcode</button></form>
+<div class="card np"><div class="hg"><div><label>Search</label><input id="bq" value="${esc(BQ)}" placeholder="Name, color, size or code"></div><div><label>Label size</label><select id="bz">${[['50x30','50 × 30 mm (label roll)'],['40x25','40 × 25 mm (label roll)'],['a4','A4 sticker sheet (3 × 7)']].map(o=>`<option value="${o[0]}"${BSZ===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div></div>
+<div class="bar" style="margin-top:8px"><button id="bprint">Print ticked labels</button><button class="s" id="bsel">Tick all shown</button><button class="s" id="bnone">Untick all</button><button class="s" id="bstk">Labels = stock qty</button>${miss?`<button class="s" id="bgen">Create ${miss} missing barcode${miss>1?'s':''}</button>`:''}</div></div><div id="bres">${bcTable()}</div>`}
+async function editCode(i){const v=GBL[i];let c=prompt(`Barcode for ${v.item} ${v.color} ${v.size}\n(Labels already printed with the old code will stop working.)`,v.code||'');if(c===null)return;c=c.trim().replace(/\s+/g,'');if(!c)return;
+if(BCD[c]&&BCD[c].k!==v.k)return alert('That code is already used for '+BCD[c].item+' '+BCD[c].color+' '+BCD[c].size);
+const e=E.find(x=>x.kind==='barcode'&&vk(x.data)===v.k);if(e)await upd(e.id,{code:c});else await add('barcode',{item:v.item,color:v.color,size:v.size,code:c});route()}
+function barcodeEv(){const g=id=>document.getElementById(id),rf=()=>g('bres').innerHTML=bcTable();
+g('bq').oninput=e=>{BQ=e.target.value;rf()};g('bz').onchange=e=>BSZ=e.target.value;g('bsel').onclick=()=>{GBL.forEach(v=>BSEL[v.k]=true);rf()};g('bnone').onclick=()=>{BSEL={};rf()};g('bstk').onclick=()=>{GBL.forEach(v=>BCP[v.k]=Math.max(1,v.q));rf()};
+if(g('bgen'))g('bgen').onclick=async()=>{const n=await ensureCodes(bcList().filter(v=>!v.code));alert(n+' barcode(s) created.');route()};
+g('bprint').onclick=()=>{const L=bcList().filter(v=>BSEL[v.k]&&v.code).map(v=>({...v,n:BCP[v.k]??1}));if(!L.length)return alert('Tick the products you want to print. They need a barcode.');showLabels(L)};
+g('npf').onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(g('npf'))),k=vk(d);if(VC[k])return alert('This product already has barcode '+VC[k]);let c=(d.code||'').trim().replace(/\s+/g,'');
+if(c&&BCD[c])return alert('That code is already used for '+BCD[c].item+' '+BCD[c].color+' '+BCD[c].size);if(!c)c=String(nextCode());await add('barcode',{item:d.item.trim(),color:d.color.trim(),size:d.size.trim(),code:c});route()}}
+const printOne=i=>showLabels([{...GBL[i],n:BCP[GBL[i].k]??1}]);
+function showLabels(list){const[w,h,mode]=SZL[BSZ],total=list.reduce((s,v)=>s+Math.min(v.n,500),0),labs=list.map(v=>Array(Math.min(v.n,500)).fill(`<div class="lbl"><div class="lb1">${esc(v.item)}</div><div class="lb2">${esc([v.color,v.size].filter(Boolean).join(' · '))}</div><div class="lbb">${bcSvg(v.code)}</div><div class="lb3">${esc(v.code)}</div></div>`).join('')).join('');
+document.getElementById('pgs').textContent=mode==='a4'?'@page{size:A4;margin:12mm 7mm}':`@page{size:${w}mm ${h}mm;margin:0}`;const l=document.getElementById('lab');l.style.setProperty('--lw',w+'mm');l.style.setProperty('--lh',h+'mm');
+l.innerHTML=`<div class="ibar"><button onclick="print()">Print labels</button><button class="d" onclick="closeLab()">Close</button><span class="mu">${total} label${total>1?'s':''} · ${w} × ${h} mm. In the print dialog set margins to None and scale to 100%.</span></div><div class="labs ${mode}">${labs}</div>`;document.body.classList.add('lb');l.scrollTop=0}
+function closeLab(){document.body.classList.remove('lb');document.getElementById('lab').innerHTML='';document.getElementById('pgs').textContent=''}
 function formEv(k){if(document.getElementById('bf'))bldEv(k);const f=document.getElementById('f');
 if(f)f.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(f));if(d.unit_price!==undefined)d.amount=String(num(d.qty)*num(d.unit_price));
 if(k==='sale'){const key=vk(d),old=EDIT?E.find(e=>String(e.id)===String(EDIT)):null,av=(V[key]?.q||0)+(old&&old.kind==='sale'&&vk(old.data)===key?num(old.data.qty):0);
@@ -279,9 +343,9 @@ new Chart(c2,{type:'doughnut',data:{labels:Object.keys(cat),datasets:[{data:Obje
 new Chart(c3,{type:'doughnut',data:{labels:['Cash in hand','Bank'],datasets:[{data:[Math.max(t.cash,0),Math.max(t.bank,0)],backgroundColor:['#c9884a','#2f6f5e']}]},options:{maintainAspectRatio:false,plugins:{title:{display:true,text:'Where the money is'}}}})}
 // ----- reports -----
 let RF={from:today().slice(0,8)+'01',to:today(),kind:'all'};
-const rrows=()=>E.filter(e=>e.kind!=='settings'&&e.date>=RF.from&&e.date<=RF.to&&(RF.kind==='all'||e.kind===RF.kind)).map(e=>({date:e.date,type:K[e.kind].n,details:Object.entries(e.data).filter(([k])=>!['date','amount','gid'].includes(k)).map(([k,v])=>v).join(' | '),amount:num(e.data.amount)}));
+const rrows=()=>E.filter(e=>!['settings','barcode'].includes(e.kind)&&e.date>=RF.from&&e.date<=RF.to&&(RF.kind==='all'||e.kind===RF.kind)).map(e=>({date:e.date,type:K[e.kind].n,details:Object.entries(e.data).filter(([k])=>!['date','amount','gid'].includes(k)).map(([k,v])=>v).join(' | '),amount:num(e.data.amount)}));
 function rep(){const t=tot(E.filter(e=>e.date>=RF.from&&e.date<=RF.to)),rows=rrows();
-return`<h2>Reports</h2><form id="rf" class="card"><div><label>From</label><input type="date" name="from" value="${RF.from}"></div><div><label>To</label><input type="date" name="to" value="${RF.to}"></div><div><label>Type</label><select name="kind"><option value="all">All</option>${Object.keys(K).filter(k=>k!=='settings').map(k=>`<option value="${k}"${RF.kind===k?' selected':''}>${K[k].n}</option>`).join('')}</select></div><button type="button" id="csv">Download CSV</button><button type="button" id="scsv">Stock report CSV</button><button type="button" id="pr">Print / Save PDF</button></form>
+return`<h2>Reports</h2><form id="rf" class="card"><div><label>From</label><input type="date" name="from" value="${RF.from}"></div><div><label>To</label><input type="date" name="to" value="${RF.to}"></div><div><label>Type</label><select name="kind"><option value="all">All</option>${Object.keys(K).filter(k=>!['settings','barcode'].includes(k)).map(k=>`<option value="${k}"${RF.kind===k?' selected':''}>${K[k].n}</option>`).join('')}</select></div><button type="button" id="csv">Download CSV</button><button type="button" id="scsv">Stock report CSV</button><button type="button" id="pr">Print / Save PDF</button></form>
 <div class="grid">${kc('Sales',R(t.sales))}${kc('Returns',R(t.ret))}${kc('Cost of goods sold',R(t.cogs))}${kc('Expenses + Ads',R(t.exp+t.ad))}${kc('Net profit',R(t.profit))}</div>`+
 tbl(['Date','Type','Details','Amount'],rows.map(r=>[r.date,r.type,esc(r.details),R(r.amount)]))}
 function repEv(){const f=document.getElementById('rf');f.onchange=()=>{RF=Object.fromEntries(new FormData(f));route()};
